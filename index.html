@@ -1,37 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LOG-POST.co.online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9b79d5">
+  <title>Log Post Online</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <header class="topbar">
-    <h1>LOG-POST.co.online ✨</h1>
-    <button id="theme-toggle">🌙 Switch Theme</button>
+    <a class="brand" href="#" aria-label="Log Post Online home">✦ LOG POST ONLINE</a>
+    <div class="top-actions"><span class="online-dot">● YOUR SPACE</span><button class="button button-soft" id="open-customize">Customize</button></div>
   </header>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to LOG-POST!</h2>
-      <p>Your internet. Your space. Your people.</p>
-    </section>
+  <div class="app-shell">
+    <aside class="sidebar card">
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-link" data-page="profile">♡ <span>My profile</span></button>
+        <button class="nav-link" data-page="communities">▦ <span>Communities</span></button>
+        <button class="nav-link" data-page="messages">✉ <span>Messages</span></button>
+        <button class="nav-link" data-page="polls">▤ <span>Polls</span></button>
+        <button class="nav-link" data-page="customize">✧ <span>Customize</span></button>
+      </nav>
+      <div class="sidebar-label community-label">YOUR COMMUNITIES</div>
+      <div class="mini-channel">✿ &nbsp; cozy corner</div>
+      <div class="mini-channel">♫ &nbsp; music club</div>
+      <div class="mini-channel">✧ &nbsp; anime lounge</div>
+      <p class="tiny-note">Early preview · more features coming</p>
+    </aside>
 
-    <section class="post-box">
-      <h2>Create a post</h2>
-      <form id="post-form">
-        <textarea id="post-text" placeholder="What's happening?"></textarea>
-        <button type="submit">Post ✨</button>
-      </form>
-    </section>
+    <main class="main-content">
+      <section class="page active" id="page-home">
+        <div class="hero card">
+          <span class="eyebrow">A LITTLE PLACE TO BE YOURSELF</span>
+          <h1>Your corner of<br>the internet.</h1>
+          <p>Make a space that feels like you. Share little updates, find communities, and decorate your own page.</p>
+          <button class="button" data-go="profile">Explore my space <span aria-hidden="true">→</span></button>
+          <span class="hero-sparkle sparkle-one">✦</span><span class="hero-sparkle sparkle-two">♡</span>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">THE LATEST</span><h2>Your feed</h2></div><span class="pill">Preview posts</span></div>
+        <form id="post-form" class="card composer">
+          <label class="sr-only" for="post-text">Write a post</label>
+          <textarea id="post-text" rows="3" maxlength="500" placeholder="What's on your mind?"></textarea>
+          <div class="composer-bottom"><span class="muted tiny-note">Share a thought with your space ✧</span><button class="button" type="submit">Post ✦</button></div>
+        </form>
+        <div id="post-list" aria-live="polite">
+          <article class="post card"><div class="post-author"><div class="mini-avatar">✿</div><div><b>yourname</b><div class="tiny-note muted">just now · welcome post</div></div></div><p>Welcome to my little corner of the internet! Still decorating, so excuse the glitter everywhere. ✨</p><div class="post-actions"><button class="text-button like-button">♡ Like</button><span class="tiny-note muted">#myspace</span></div></article>
+          <article class="post card"><div class="post-author"><div class="mini-avatar lavender">♫</div><div><b>musicclub</b><div class="tiny-note muted">12 minutes ago · music club</div></div></div><p>What's one song you could listen to on repeat?</p><div class="post-actions"><button class="text-button like-button">♡ Like</button><span class="tiny-note muted">#music</span></div></article>
+        </div>
+      </section>
 
-    <section id="post-list">
-      <h2>Latest posts</h2>
-    </section>
-  </main>
+      <section class="page" id="page-profile">
+        <div class="profile-cover" id="profile-cover"><span>✦ ✧ ♡ ✧ ✦</span></div>
+        <div class="profile-card card">
+          <div class="profile-top"><div class="avatar" id="profile-avatar">✿</div><button class="button button-soft" data-go="customize">Edit profile</button></div>
+          <h1 id="profile-name">yourname</h1><p class="handle">@yourusername <span class="status-dot">●</span> here</p>
+          <p id="profile-bio" class="profile-bio">hello! welcome to my page. i like music, art, anime, and making things ✧</p>
+          <div class="profile-stats"><div><b>12</b><span>posts</span></div><div><b>48</b><span>friends</span></div><div><b>6</b><span>interests</span></div></div>
+        </div>
+        <div class="profile-grid">
+          <article class="card widget"><h3>♫ Currently listening</h3><p class="muted">Your music status can live here.</p><span class="pill">Spotify connection coming later</span></article>
+          <article class="card widget"><h3>♡ Find me elsewhere</h3><div id="social-list" class="social-list"><span>Instagram</span><span>YouTube</span><span>Pinterest</span></div></article>
+          <article class="card widget"><h3>✧ My interests</h3><div id="interest-list" class="tag-list"><span>Anime</span><span>Manga</span><span>Music</span><span>Art</span></div></article>
+          <article class="card widget"><h3>✿ My little extras</h3><p class="muted">Photos, GIFs, stickers, stamps, and custom widgets will make this page yours.</p></article>
+        </div>
+      </section>
 
+      <section class="page" id="page-communities">
+        <div class="section-heading"><div><span class="eyebrow">FIND YOUR PEOPLE</span><h1>Communities</h1></div><button class="button" id="new-community">＋ New community</button></div>
+        <article class="card community-card"><div class="community-icon">✿</div><div class="community-main"><h2>cozy corner</h2><p class="muted">A comfy place to share art, updates, and everyday things.</p><div class="channel-list"><div># general-chat</div><div># introductions</div><div># photos-and-art</div><div>◉ voice lounge</div></div></div></article>
+        <article class="card community-card"><div class="community-icon lavender">♫</div><div class="community-main"><h2>music club</h2><p class="muted">Trade recommendations and talk about what you're listening to.</p><div class="channel-list"><div># song-recommendations</div><div># currently-listening</div><div>◉ listening room</div></div></div></article>
+        <p class="tiny-note muted">Community creation and live channels will be connected to accounts and a database in a later stage.</p>
+      </section>
+
+      <section class="page" id="page-messages">
+        <span class="eyebrow">SAY HELLO</span><h1>Messages</h1>
+        <div class="card chat-preview"><div class="chat-message"><div class="mini-avatar">☀</div><div><b>friend_one</b><p>hii! what are you listening to today?</p></div></div><div class="chat-message own"><div class="mini-avatar lavender">✿</div><div><b>you</b><p>i've been finding so much new music lately ✨</p></div></div></div>
+        <div class="card call-feature"><h2>Video & voice rooms</h2><p class="muted">Group calls, screen sharing, and shared watch or music rooms are planned features. They'll need a secure real-time service and clear room privacy controls.</p><span class="pill">Planned feature</span></div>
+        <p class="tiny-note muted">This preview does not send messages or start calls.</p>
+      </section>
+
+      <section class="page" id="page-polls">
+        <span class="eyebrow">LET EVERYONE VOTE</span><h1>Polls & votes</h1>
+        <form id="poll-form" class="card poll-builder">
+          <label for="poll-question">Your question</label><input id="poll-question" maxlength="160" value="What should we do this weekend?">
+          <div id="poll-options"><label for="poll-option-1">Option 1</label><input id="poll-option-1" class="poll-option" value="Movie night"><label for="poll-option-2">Option 2</label><input id="poll-option-2" class="poll-option" value="Game night"></div>
+          <button type="button" class="button button-soft" id="add-option">＋ Add an option</button>
+          <label for="poll-media">Add images, GIFs, or videos (preview only)</label><input id="poll-media" type="file" accept="image/*,video/*" multiple>
+          <button class="button" type="submit">Preview poll</button>
+          <div id="poll-preview" class="poll-preview" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="page" id="page-customize">
+        <span class="eyebrow">MAKE IT FEEL LIKE YOU</span><h1>Customize your space</h1>
+        <p class="muted">Try changing the colors and profile details. The preview updates as you go.</p>
+        <div class="card settings-card">
+          <div class="setting-row"><div><b>Accent color</b><p class="tiny-note muted">Buttons and highlights</p></div><input type="color" id="accent-picker" value="#9b79d5" aria-label="Accent color"></div>
+          <div class="setting-row"><div><b>Page background</b><p class="tiny-note muted">The space behind your cards</p></div><input type="color" id="background-picker" value="#f5f1fa" aria-label="Page background"></div>
+          <div class="setting-row"><div><b>Card color</b><p class="tiny-note muted">Your content panels</p></div><input type="color" id="card-picker" value="#ffffff" aria-label="Card color"></div>
+          <label for="display-name-input">Display name</label><input id="display-name-input" value="yourname" maxlength="32">
+          <label for="bio-input">About me</label><textarea id="bio-input" rows="3" maxlength="240">hello! welcome to my page. i like music, art, anime, and making things ✧</textarea>
+          <label for="interests-input">Interests (separate with commas)</label><input id="interests-input" value="Anime, Manga, Music, Art">
+          <label for="socials-input">Social links (separate with commas)</label><input id="socials-input" value="Instagram, YouTube, Pinterest">
+          <label for="background-upload">Background image or GIF</label><input id="background-upload" type="file" accept="image/*">
+          <label for="cursor-picker">Cursor style</label><select id="cursor-picker"><option value="default">Default</option><option value="crosshair">Crosshair</option><option value="help">Sparkle-style help cursor</option><option value="pointer">Pointer</option></select>
+          <div class="settings-actions"><button class="button button-soft" id="reset-settings" type="button">Reset preview</button><button class="button" id="save-settings" type="button">Save on this device</button></div>
+          <p class="tiny-note muted">Settings are saved only in this browser for this prototype. Account sync and uploaded media storage come later. Avoid uploading private or identifying images to a public profile.</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="rightbar">
+      <div class="card side-widget"><span class="eyebrow">A QUICK HELLO</span><h3>Welcome, creator!</h3><p class="muted">Your space is yours to decorate, fill with interests, and make your own.</p><button class="button button-soft full-width" data-go="customize">Personalize page</button></div>
+      <div class="card side-widget"><h3>♫ Music corner</h3><p class="muted tiny-note">A Spotify listening card is planned for a future update.</p></div>
+      <div class="card side-widget"><h3>✧ Coming later</h3><ul class="feature-list"><li>Real accounts & friends</li><li>Live chat & calls</li><li>Screen sharing</li><li>Shared watch rooms</li><li>Custom cursor gallery</li></ul></div>
+    </aside>
+  </div>
+  <footer>LOG POST ONLINE ✦ YOUR PROFILE. YOUR SPACE. YOUR INTERNET.</footer>
   <script src="script.js"></script>
 </body>
 </html>
